@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ととのえる人生｜Instagramブランディング プロジェクト・ハブ</title>
+<style>
+  :root{
+    --ink:#233A34; --ink2:#2E4A42; --sage:#5F9285; --saged:#3C6157; --sage2:#6E9E8C;
+    --sagel:#DBE7E1; --sagetint:#EEF4F1; --clay:#B06A41; --clayl:#F1E6DC; --gold:#CFA85C; --olive:#8A7B54;
+    --txt:#2C3A36; --mute:#6E7C77; --line:#DDE5E1; --paper:#F6F7F4; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic",Meiryo,sans-serif;color:var(--txt);background:#eef0ec;line-height:1.75;font-size:15px;}
+  .page{max-width:960px;margin:0 auto;background:var(--white);box-shadow:0 4px 30px rgba(35,58,52,.08);}
+
+  /* header */
+  header{background:var(--ink);color:#fff;padding:34px 44px 30px;}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.26em;color:var(--sage);text-transform:uppercase;}
+  header h1{font-size:29px;font-weight:800;margin:8px 0 4px;letter-spacing:.01em;}
+  header h1 .g{color:var(--gold);}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:13px;color:#C9D6D0;}
+  .meta b{color:#fff;}
+  .status{display:inline-block;background:var(--sage);color:#fff;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:11px 44px;display:flex;flex-wrap:wrap;gap:6px 14px;}
+  nav a{font-size:12.5px;color:var(--saged);text-decoration:none;font-weight:600;padding:2px 4px;border-radius:4px;}
+  nav a:hover{color:var(--clay);background:var(--sagetint);}
+
+  main{padding:8px 44px 60px;}
+  section{padding:30px 0 8px;border-bottom:1px solid var(--line);}
+  section:last-child{border-bottom:none;}
+  h2{font-size:21px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:6px;scroll-margin-top:60px;}
+  h2 .no{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;background:var(--ink);color:#fff;border-radius:50%;font-size:13px;flex:none;}
+  .sub{color:var(--mute);font-size:13.5px;margin-bottom:16px;}
+  h3{font-size:15.5px;font-weight:800;color:var(--saged);margin:18px 0 8px;}
+  p{margin-bottom:10px;}
+  strong{color:var(--ink);}
+  .lead{font-size:15px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .card{background:var(--paper);border-radius:12px;padding:16px 18px;}
+  .card.tint{background:var(--sagetint);}
+  .card.dark{background:var(--ink);color:#EAF2EE;}
+  .card.dark strong{color:#fff;}
+  .card h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+  .card.dark h4{color:var(--gold);}
+  .card p{font-size:13.5px;margin-bottom:4px;}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;border-radius:14px;padding:2px 10px;margin:0 4px 4px 0;}
+
+  ul{margin:0 0 10px 2px;list-style:none;}
+  ul li{position:relative;padding-left:18px;margin:5px 0;font-size:14px;}
+  ul li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sage);}
+  ol{margin:0 0 10px 20px;}
+  ol li{margin:5px 0;font-size:14px;}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:12.8px;}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:var(--ink);color:#fff;font-weight:700;font-size:12px;}
+  tr:nth-child(even) td{background:var(--paper);}
+  a.bm{color:var(--saged);font-weight:700;text-decoration:none;border-bottom:1px solid var(--sage);}
+  a.bm:hover{color:var(--clay);border-color:var(--clay);}
+  .rolechip{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:10px;padding:1px 8px;}
+
+  .callout{border-left:none;background:var(--clayl);border-radius:10px;padding:12px 16px;font-size:13.5px;margin:10px 0;}
+  .callout b{color:var(--clay);}
+  .note{background:var(--sagetint);border-radius:10px;padding:12px 16px;font-size:13.5px;margin:10px 0;}
+
+  .log{border-left:2px solid var(--sage);padding-left:16px;margin-left:4px;}
+  .log .entry{margin-bottom:16px;position:relative;}
+  .log .entry:before{content:"";position:absolute;left:-21px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--sage);border:2px solid #fff;}
+  .log .date{font-weight:800;color:var(--ink);font-size:14px;}
+
+  .todo{background:var(--paper);border-radius:12px;padding:6px 18px 12px;}
+  .owner{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 9px;color:#fff;margin-right:6px;}
+
+  footer{padding:22px 44px 40px;color:var(--mute);font-size:12px;text-align:center;}
+
+  @media print{
+    body{background:#fff;font-size:12px;} .page{box-shadow:none;max-width:100%;}
+    nav{position:static;} section{page-break-inside:avoid;}
+  }
+  @media (max-width:720px){
+    .grid2,.grid3{grid-template-columns:1fr;} header,nav,main,footer{padding-left:20px;padding-right:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="kicker">Instagram Branding ｜ Project Hub</div>
+  <h1>「ととのえる人生」<span class="g">プロジェクト・ハブ</span></h1>
+  <div class="meta">
+    <span><b>伴走：</b>LARMEキャリア（橋本）</span>
+    <span><b>次回：</b>8/21（金）10:30–11:30</span>
+    <span><b>最終更新：</b>2026/8/8（第2回セッション後）</span>
+    <span class="status">進行中：立ち上げフェーズ</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#s0">概要</a>
+  <a href="#s1">コンセプト</a>
+  <a href="#s2">ペルソナ・トーン</a>
+  <a href="#s3">4役割</a>
+  <a href="#s4">導線・位置づけ</a>
+  <a href="#s5">アカウント方針</a>
+  <a href="#s6">プロフィール・固定投稿</a>
+  <a href="#s7">初月スケジュール</a>
+  <a href="#s8">半年ロードマップ</a>
+  <a href="#s9">ベンチマーク</a>
+  <a href="#s10">セッション履歴</a>
+  <a href="#s11">ToDo</a>
+</nav>
+
+<main>
+
+<!-- 0 概要 -->
+<section id="s0">
+  <h2><span class="no">0</span>プロジェクト概要</h2>
+  <p class="lead">北山さんが営む「食事・リラクゼーションのコンセプトショップ」の世界観を、Instagramで発信していくブランディング。会員向けコンサル（＝別事業）とは切り離し、<strong>新規に特化した“世界観メディア”</strong>として、共感でファンを増やし、いつかの来店・ブランド価値づくりにつなげる。</p>
+  <div class="grid3">
+    <div class="card"><h4>北極星</h4><p>共感でファンを増やし、「この世界観を体験したい」と来店してもらう。将来はサブスク・取材/コラボへ。</p></div>
+    <div class="card"><h4>追うもの（KPI観）</h4><p>“数”より“質”。保存・共感コメント・ファン化・ブランド認知。</p></div>
+    <div class="card"><h4>運用</h4><p>投稿・編集は北山さんご自身。週2回（多くて3回）。LARMEキャリアが設計・企画・FBで伴走。</p></div>
+  </div>
+</section>
+
+<!-- 1 コンセプト -->
+<section id="s1">
+  <h2><span class="no">1</span>コンセプト</h2>
+  <div class="grid2">
+    <div class="card tint">
+      <h4>ブランドの核</h4>
+      <p><strong>案A『心と身体を“ととのえる”、人生の伴走者』</strong>（確定）。店舗コンセプト「日常の中の非日常」を核に。旧テーマ <strong>Science of Living（暮らしを、ととのえる）</strong> を軸に据える。</p>
+    </div>
+    <div class="card">
+      <h4>“整う”の定義</h4>
+      <p>「<strong>無価値な自分から、価値ある自分へ変容すること</strong>」。答えを与えるのではなく、自分自身の答えを見つけられる人へ。</p>
+    </div>
+  </div>
+  <div class="note"><b>ひとことで：</b>「がんばる前に、まず“ととのえる”。心も、体も、暮らしも。」——その入口がこのアカウント。</div>
+</section>
+
+<!-- 2 ペルソナ・トーン -->
+<section id="s2">
+  <h2><span class="no">2</span>ペルソナ・トーン&マナー・ビジュアル</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>届けたい人（ペルソナ）</h4>
+      <ul>
+        <li>自分を磨きたい人（女性 20代後半〜50代＋男性）</li>
+        <li>他人軸・将来不安・やりがい不足 → “自分に価値を見出したい”</li>
+        <li>質・本質的価値を求める層。経営者や重要な役割を持つ人も。</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--mute);">特に大切にしたいのは、質・本質的な価値を大切にされる方。（無料体験は設けない方針）</p>
+    </div>
+    <div class="card">
+      <h4>トーン&マナー</h4>
+      <ul>
+        <li>言葉遣い：敬語／私／ですます</li>
+        <li>キーワード：内面美・背伸びしない・上質・心地よさ</li>
+        <li><strong style="color:var(--clay);">NG：不安を煽る／意識高すぎ</strong></li>
+      </ul>
+      <h4 style="margin-top:12px;">ビジュアル</h4>
+      <p>くすみグリーン基調・自然光・作り込みすぎない。落ち着いた上質さ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 4役割 -->
+<section id="s3">
+  <h2><span class="no">3</span>コンテンツの4役割</h2>
+  <p class="sub">“煽らない共感”を入口に、世界観と差別化を主役に。比率は運用時の目安（初月は差別化を厚めに立ち上げ）。</p>
+  <table>
+    <tr><th style="width:15%;">役割</th><th style="width:10%;">比率</th><th>ねらい・たとえば</th></tr>
+    <tr><td><span class="rolechip" style="background:var(--clay);">入口</span></td><td>25%</td><td>煽らず品よく。将来の不安／他人軸で疲れていないか／身近なマウントへの品ある対処。</td></tr>
+    <tr><td><span class="rolechip" style="background:var(--sage);">世界観</span></td><td>35%</td><td>主役①。日常の中の非日常／立ち止まる時間の価値／自分軸／モチベーション。</td></tr>
+    <tr><td><span class="rolechip" style="background:var(--saged);">差別化</span></td><td>25%</td><td>主役②・唯一無二。元CAの所作・マナー／食×体の不調／リラク・姿勢改善（バレリーナ監修）。</td></tr>
+    <tr><td><span class="rolechip" style="background:var(--gold);">信頼</span></td><td>15%</td><td>人が見える。オーナーの想い／店舗の様子・軽食／お客様の変化（匿名で実績）。</td></tr>
+  </table>
+</section>
+
+<!-- 4 導線 -->
+<section id="s4">
+  <h2><span class="no">4</span>導線・位置づけ</h2>
+  <p>当初の“集客ファネル”から <strong>“世界観メディア（ブランディング）”型</strong> にアップデート。理由：体験・お試しは設けない／コンサルへの送客はしない／店舗はすでに高稼働（食事は9月まで満席）。</p>
+  <div class="note"><b>流れ：</b>認知（リーチ投稿）→ 興味・ファン化（世界観）→ 信頼（人柄・店舗）→ <b>いつかの来店</b>。予約は<strong>店舗アカウントへ導線</strong>（この新アカウントには予約機能を作らない）。将来：サブスク・取材/コラボ。</div>
+</section>
+
+<!-- 5 アカウント方針 -->
+<section id="s5">
+  <h2><span class="no">5</span>アカウント方針</h2>
+  <div class="grid2">
+    <div class="card tint">
+      <h4>方針（第2回で決定）</h4>
+      <p>会員とは分け、新規特化。<strong>既存アカウント @f.925.365 を“リブランド”して活用</strong>（ジャンルが方向性に一致）。フォロワーはほぼ知人だが、ジャンル適合が強く活用が有利と判断。</p>
+    </div>
+    <div class="card">
+      <h4>やること</h4>
+      <ul>
+        <li>料理・自然・空間の投稿は<strong>残す</strong></li>
+        <li>人物メインのスナップは<strong>アーカイブ</strong>（削除でなく非表示）</li>
+        <li>ユーザー名・プロフィールを刷新（Science of Living × 新コンセプト）</li>
+        <li>トーンを今より少しくすませて統一</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 プロフィール・固定投稿 -->
+<section id="s6">
+  <h2><span class="no">6</span>プロフィール・固定投稿（たたき台）</h2>
+  <h3>表示名・ユーザー名 案</h3>
+  <p style="font-size:13.5px;">表示名：「Science of Living｜ととのえる暮らし」／「日常の中の非日常 / Science of Living」　　ユーザー名：@science.of.living ／ @sol.totonoe ／ @scienceofliving.jp（空き確認のうえ一度で変更）</p>
+  <h3>プロフィール文（bio）案</h3>
+  <div class="grid3">
+    <div class="card"><h4>案① 世界観型</h4><p>日常の中に、小さな非日常を。／心と身体をととのえる暮らしの研究室 ― Science of Living.／食・空間・所作から“自分をととのえる”ヒントを。／▶ご予約は @〈店舗〉</p></div>
+    <div class="card"><h4>案② コピー型</h4><p>Science of Living ― 暮らしを、ととのえる。／がんばる前に、まずととのえる。心も、身体も、暮らしも。／一皿・ひと呼吸からはじめる“日常の中の非日常”。／▶ご予約は @〈店舗〉</p></div>
+    <div class="card"><h4>案③ 人柄型</h4><p>“無価値”を“価値”に変える、暮らしの整え方を。／食とリラクゼーションの店をいとなむオーナーの発信です。／日常の中の非日常 / Science of Living／▶ご予約は @〈店舗〉</p></div>
+  </div>
+  <h3>ハイライト初期枠</h3>
+  <p style="font-size:13.5px;">はじめに（想い）／ととのう暮らし（世界観）／お品書き（食・リラク）／所作・マナー／店舗のこと・アクセス／よくあるご質問</p>
+  <h3>固定投稿（世界観の宣言・カルーセル6枚）</h3>
+  <table>
+    <tr><th style="width:16%;">スライド</th><th style="width:32%;">載せる文字</th><th>補足</th></tr>
+    <tr><td>1枚目（表紙）</td><td>がんばる前に、まず“ととのえる”。</td><td>心も、身体も、暮らしも。</td></tr>
+    <tr><td>2枚目</td><td>はじめまして。</td><td>食とリラクゼーションの小さな店から、“日常の中の非日常”を。</td></tr>
+    <tr><td>3枚目</td><td>Science of Living</td><td>暮らしを、ととのえる。一度立ち止まる時間を。</td></tr>
+    <tr><td>4枚目</td><td>お届けすること</td><td>食・空間・所作から、心と身体がととのうヒントを。</td></tr>
+    <tr><td>5枚目</td><td>大切にしていること</td><td>答えを渡さない。あなた自身の答えが見つかるきっかけを。</td></tr>
+    <tr><td>6枚目（締め）</td><td>ゆっくりしていってください。</td><td>保存して、時々のぞきに来てください。予約は店舗アカウントへ。</td></tr>
+  </table>
+  <div class="note" style="font-size:13px;"><b>ハッシュタグ例：</b>#日常の中の非日常 #ScienceofLiving #ととのえる暮らし #内面美 #上質な時間 #丁寧な暮らし #心地よさ #自分をととのえる</div>
+</section>
+
+<!-- 7 初月スケジュール -->
+<section id="s7">
+  <h2><span class="no">7</span>初月投稿スケジュール（週2・全10投稿）</h2>
+  <p class="sub">1本目を「世界観の宣言（固定投稿）」に。初月は差別化・信頼を厚めに、立ち上げで唯一無二と人柄を先に伝える。</p>
+  <table>
+    <tr><th style="width:8%;">週</th><th style="width:12%;">役割</th><th style="width:12%;">形式</th><th>テーマ / フック</th></tr>
+    <tr><td>W1</td><td><span class="rolechip" style="background:var(--sage);">世界観</span></td><td>カルーセル</td><td>はじめまして／「日常の中の非日常」宣言（固定）</td></tr>
+    <tr><td>W1</td><td><span class="rolechip" style="background:var(--saged);">差別化</span></td><td>カルーセル</td><td>一流の所作①：立ち居振る舞いで印象は変わる</td></tr>
+    <tr><td>W2</td><td><span class="rolechip" style="background:var(--clay);">入口</span></td><td>カルーセル</td><td>他人軸で、疲れていませんか</td></tr>
+    <tr><td>W2</td><td><span class="rolechip" style="background:var(--saged);">差別化</span></td><td>カルーセル</td><td>体の不調と食事①：その“なんとなく不調”、食べ方かも</td></tr>
+    <tr><td>W2</td><td><span class="rolechip" style="background:var(--gold);">信頼</span></td><td>ストーリー</td><td>店舗の一日：軽食の風景</td></tr>
+    <tr><td>W3</td><td><span class="rolechip" style="background:var(--sage);">世界観</span></td><td>単一＋長文</td><td>立ち止まる時間には、価値がある</td></tr>
+    <tr><td>W3</td><td><span class="rolechip" style="background:var(--gold);">信頼</span></td><td>カルーセル</td><td>オーナーの想い：なぜ、この場所をつくったか</td></tr>
+    <tr><td>W4</td><td><span class="rolechip" style="background:var(--saged);">差別化</span></td><td>リール</td><td>一流の所作②：美しいテーブルマナー</td></tr>
+    <tr><td>W4</td><td><span class="rolechip" style="background:var(--clay);">入口</span></td><td>カルーセル</td><td>将来の不安との、品のある向き合い方</td></tr>
+    <tr><td>W4</td><td><span class="rolechip" style="background:var(--saged);">差別化</span></td><td>カルーセル</td><td>姿勢が整うと、心も整う（バレリーナ監修）</td></tr>
+  </table>
+  <p style="font-size:12.5px;color:var(--mute);">※詳細（フック・狙い・CTA・ハッシュタグ・素材・ステータス）は別途Excel「初月投稿スケジュール」で管理。</p>
+</section>
+
+<!-- 8 ロードマップ -->
+<section id="s8">
+  <h2><span class="no">8</span>半年ロードマップ</h2>
+  <table>
+    <tr><th style="width:8%;">Phase</th><th style="width:12%;">時期</th><th style="width:26%;">ゴール</th><th>要点</th></tr>
+    <tr><td>0</td><td>〜7月</td><td>土台となる“言葉”を揃える</td><td>ヒアリング・強み/世界観の言語化・コンセプト確定</td></tr>
+    <tr><td>1</td><td>8月</td><td>世界観とアカウントの器を固める</td><td>ペルソナ確定・トーン・アカウントのリブランド・プロフィール/固定投稿</td></tr>
+    <tr><td>2</td><td>9月</td><td>投稿の型をつくり、走り出す</td><td>初月10投稿・4役割配分・体裁づくり・素材の撮りだめ</td></tr>
+    <tr><td>3</td><td>10月</td><td>リーチを広げ、導線を計測</td><td>運用を回す・リールで入口拡大・ハイライト充実</td></tr>
+    <tr><td>4</td><td>11月</td><td>来店・体験へつなげる</td><td>店舗の世界観を体験に。CTA最適化（予約は店舗アカウント）</td></tr>
+    <tr><td>5</td><td>12〜1月</td><td>最適化・仕組み化</td><td>勝ち筋の横展開・サブスク/取材コラボの検討・次期計画</td></tr>
+  </table>
+  <p style="font-size:12.5px;color:var(--mute);">進め方：月1〜2回のセッションで伴走（振り返り→設計→その場で決める→宿題）。出張中などは都度LINEで方向性確認。</p>
+</section>
+
+<!-- 9 ベンチマーク -->
+<section id="s9">
+  <h2><span class="no">9</span>ベンチマーク（固定投稿・世界観の参考）</h2>
+  <table>
+    <tr><th style="width:32%;">アカウント / 人</th><th>参考にする点</th></tr>
+    <tr><td><a class="bm" href="https://www.instagram.com/sensoria.dolomites/" target="_blank" rel="noopener">@sensoria.dolomites ↗</a></td><td>“この場所で過ごす感覚”を売る世界観宣言（Luxury for the Soul）→ 1枚目のコピー＋世界観の提示</td></tr>
+    <tr><td><a class="bm" href="https://www.instagram.com/anandasoulcreations/" target="_blank" rel="noopener">@anandasoulcreations ↗</a></td><td>商品でなくコンセプトを売る、統一された“いやらしくない”導入 → 自己紹介の見せ方</td></tr>
+    <tr><td><a class="bm" href="https://www.google.com/search?q=%E3%83%AF%E3%82%BF%E3%83%8A%E3%83%99%E8%96%AB+Instagram" target="_blank" rel="noopener">ワタナベ薫 さん ↗</a></td><td>テンポ感・価値観の言語化 → 人物×哲学 型</td></tr>
+    <tr><td><a class="bm" href="https://www.google.com/search?q=%E5%89%8D%E7%94%B0%E7%BE%A9%E5%AD%90+FOXEY+Instagram" target="_blank" rel="noopener">前田義子さん（FOXEY）↗</a> ／ <a class="bm" href="https://www.google.com/search?q=%E3%82%BF%E3%82%AD%E3%82%AC%E3%83%AF%E3%83%9E%E3%82%AD%E3%82%B3+Instagram" target="_blank" rel="noopener">タキガワマキコ さん ↗</a></td><td>本人自身がブランド・自然体 → 「人が見える」固定投稿</td></tr>
+  </table>
+  <div class="callout"><b>掛け合わせ：</b>③人物×哲学 ＋ ④自然体の本人ブランド をベースに、①の“世界観コピー”を足す。背骨は「Science of Living」。</div>
+</section>
+
+<!-- 10 セッション履歴 -->
+<section id="s10">
+  <h2><span class="no">10</span>セッション履歴</h2>
+  <div class="log">
+    <div class="entry">
+      <div class="date">第1回 ｜ 2026/7/22</div>
+      <ul>
+        <li>コンセプトA を提案・方向性を合意。ペルソナは仮置き→シートで固める方針に。</li>
+        <li>会員×新規は「切り離す」方向で北山さんが合意（既存に触れず新規で独立）。</li>
+        <li>最大の課題＝新規をどう導線で運ぶか。投稿は4役割（4:3:2:1）。</li>
+        <li>宿題：ヒアリングシート記入（次回前に提出）。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="date">第2回 ｜ 2026/8/8</div>
+      <ul>
+        <li>ヒアリング回答をもとに投稿方針を確定。導線は“世界観メディア型”へ。</li>
+        <li>アカウントは新規作成せず <strong>@f.925.365 をリブランドで活用</strong>（人物スナップはアーカイブ）。</li>
+        <li>予約は<strong>店舗アカウントへ導線</strong>。旧テーマ <strong>Science of Living</strong> を軸に据える。</li>
+        <li>北山さんは翌日から出張 → 既存素材で開始、撮りだめしつつ都度LINEで確認。</li>
+        <li>次回：8/21（金）10:30–11:30。北山さんはプロフィールを最優先で。</li>
+      </ul>
+    </div>
+    <div class="entry" style="opacity:.6;">
+      <div class="date">第3回 ｜ 2026/8/21（予定）</div>
+      <ul><li>プロフィール確定・固定投稿の仕上げ・Week1の公開に向けて。</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ToDo -->
+<section id="s11">
+  <h2><span class="no">11</span>ToDo（〜8/21）</h2>
+  <div class="grid2">
+    <div class="todo">
+      <h3 style="margin-top:10px;"><span class="owner" style="background:var(--saged);">北山さん</span></h3>
+      <ul>
+        <li><strong>【最優先】プロフィールを固める</strong>（名前／文／リンク＝予約は店舗アカウントへ）</li>
+        <li>投稿の精査：残す（料理・自然・空間）／アーカイブ（人物スナップ）</li>
+        <li>余力があれば固定投稿のたたき台を1本</li>
+        <li>撮りだめは無理なく。撮れたら都度LINEで確認（不足＝所作・自然光・あたたかみ）</li>
+      </ul>
+    </div>
+    <div class="todo">
+      <h3 style="margin-top:10px;"><span class="owner" style="background:var(--sage);">LARMEキャリア</span></h3>
+      <ul>
+        <li>固定投稿ベンチマーク（送付済）</li>
+        <li>プロフィール文＆固定投稿たたき台（送付済）</li>
+        <li>アーカイブの手順を共有</li>
+        <li>増やしたい写真イメージの参考ボード</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  ととのえる人生 ｜ Instagram ブランディング プロジェクト・ハブ ／ このドキュメントを毎セッション更新していきます。
+</footer>
+
+</div>
+</body>
+</html>
